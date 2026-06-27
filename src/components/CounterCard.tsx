@@ -4,7 +4,7 @@ import { getDaysSince } from "../utils/date"
 
 interface CounterCardProps {
   counter: Counter
-  onReset: (id: string) => void
+  onReset: (id: string, currentStreak: number) => void
   onDelete: (counter: Counter) => void
 }
 
@@ -49,12 +49,15 @@ export function CounterCard({
       <div className="mb-4">
         <span className="text-xs text-zinc-500">
           Desde {formattedDate}
+        </span> <br />
+        <span className="text-xs text-zinc-500">
+          Racha más larga {counter.streak} {counter.streak === 1 ? 'día' : 'días'}
         </span>
       </div>
 
       <div className="flex justify-end gap-2">
         <button
-          onClick={() => onReset(counter.id)}
+          onClick={() => onReset(counter.id, counter.streak)}
           className="
             p-2
             rounded-xl

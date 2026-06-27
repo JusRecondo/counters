@@ -3,7 +3,7 @@ import { CounterCard } from "./CounterCard"
 
 interface CounterListProps {
   counters: Counter[]
-  onReset: (id: string) => void
+  onReset: (id: string, currentStreak: number) => void
   onDelete: (counter: Counter) => void
 }
 

@@ -5,3 +5,7 @@ export function getDaysSince(initDate: number): number {
     (Date.now() - initDate) / MS_PER_DAY
   )
 }
+
+export function getStreak(prevStreak: number, currentStreak: number) {
+  return prevStreak >= currentStreak ? prevStreak : currentStreak
+}
